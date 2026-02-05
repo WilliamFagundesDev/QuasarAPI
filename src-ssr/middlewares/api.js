@@ -1,13 +1,11 @@
 import { ssrMiddleware } from 'quasar/wrappers'
 import express from 'express'
-// Importação das suas rotas existentes
 import apiRoutes from '../../src-api/routes/index.js' 
 
 export default ssrMiddleware(async ({ app }) => {
-  // Middleware para processar JSON (substitui o app.use(express.json()) do seu app.js original)
+  // Permite que o servidor entenda JSON no corpo das requisições
   app.use(express.json())
 
-  // Configuração das suas rotas sob o prefixo /api
-  // Agora, o que era http://localhost:3000/programas será acessado em /api/programas
+  // Define o prefixo /api para todas as rotas da sua pasta src-api
   app.use('/api', apiRoutes)
 })
